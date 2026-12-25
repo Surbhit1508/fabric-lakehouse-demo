@@ -1,0 +1,20 @@
+// KQL equivalents for Fabric Eventhouse / Real-Time Intelligence.
+// Assumes fact_sales streamed into an Eventhouse table named Sales.
+Sales
+| summarize revenue = sum(net_revenue), transactions = count() by bin(sale_ts, 1d)
+| order by sale_ts asc
+// Revenue by category (join to dim_product external table / materialized view)
+Sales
+| join kind=inner DimProduct on product_key
+| summarize revenue = sum(net_revenue), units = sum(units) by category
+| order by revenue desc
+// Channel mix, last 7 days
+Sales
+| where sale_ts > ago(7d)
+| summarize transactions = count(), revenue = sum(net_revenue),
+            avg_txn = avg(net_revenue) by channel
+// Anomaly scan: stores with revenue 40% below their 28-day daily average
+let daily = Sales | summarize rev = sum(net_revenue) by store_id, bin(sale_ts, 1d);
+daily
+| summarize avg_rev = avg(rev), last_rev = arg_max(sale_ts, rev) by store_id
+| where last_rev < 0.6 * avg_rev
