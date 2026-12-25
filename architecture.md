@@ -16,5 +16,5 @@
   local equivalent of Fabric Monitoring hub + pipeline run history.
 - **Partitioning**: `sale_date` partitions prune daily/monthly queries;
   store/product are low-cardinality and better as Z-ORDER/V-ORDER keys.
-- **Contracts first**: `src/fabric_lakehouse/contracts.py` is the source of
-  truth producers code against; see `docs/data_contracts.md`.
+- **Contracts first**: `fabric_lakehouse/contracts.py` is the source of
+  truth producers code against; see `data_contracts.md`.

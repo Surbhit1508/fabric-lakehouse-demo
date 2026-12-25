@@ -6,7 +6,7 @@ try:
     from pyspark.sql import SparkSession, functions as F, Window
 except ImportError:
     raise SystemExit("pyspark not installed locally - this is the Fabric Notebook version. "
-                     "Run scripts/demo.py for the local pandas equivalent.")
+                     "Run demo.py for the local pandas equivalent.")
 
 spark = SparkSession.builder.appName("fabric-lakehouse-demo").getOrCreate()
 bronze = spark.read.format("delta").load("onelake/bronze/sales")

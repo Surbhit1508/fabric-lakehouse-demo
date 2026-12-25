@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 from fabric_lakehouse.datagen import generate, generate_incremental_day
 from fabric_lakehouse.pipeline import build_scd2, clean_sales, build_gold, run

@@ -1,6 +1,6 @@
 # Data contracts
 
-Executable definitions live in `src/fabric_lakehouse/contracts.py`.
+Executable definitions live in `fabric_lakehouse/contracts.py`.
 Summary: sales (`sale_id` unique, FKs to store/product, units>0, discount in
 [0,0.9], channel enum), inventory (weekly snapshots, on_hand>=0), products
 (SCD2 versions keyed by product_id+effective_date), stores (12 stores,

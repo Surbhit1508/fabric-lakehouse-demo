@@ -1,8 +1,8 @@
 PY ?= python3
 demo:
-	$(PY) scripts/demo.py
+	$(PY) demo.py
 incremental:
-	$(PY) scripts/demo.py --incremental
+	$(PY) demo.py --incremental
 test:
 	$(PY) -m pytest tests -q
 clean:

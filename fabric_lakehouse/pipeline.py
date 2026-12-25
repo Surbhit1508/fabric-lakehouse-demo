@@ -7,7 +7,7 @@ Silver  = Lakehouse Tables/, cleaned + conformed (Notebook / Dataflow Gen2)
 Gold    = Warehouse star schema + semantic model aggregates
 Storage = partitioned Parquet + a _delta_log-style JSON manifest per table
           (honest local stand-in for Delta Lake; swap in delta-rs / Fabric
-          Delta tables with the same folder layout, see fabric/DEPLOY_TO_FABRIC.md)
+          Delta tables with the same folder layout, see DEPLOY_TO_FABRIC.md)
 """
 from __future__ import annotations
 import json, time

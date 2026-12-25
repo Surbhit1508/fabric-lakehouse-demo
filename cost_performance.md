@@ -12,4 +12,4 @@
   analysts; heavy joins/SCD2 belong in Spark Notebooks (cheaper CU at scale).
 - **Shortcuts** to ADLS/S3 avoid duplicate storage/egress for Bronze.
 - Local demo: ~50k fact rows build in seconds; the same code shape scales by
-  swapping pandas for Spark (see `notebooks/pyspark_equivalent.py`).
+  swapping pandas for Spark (see `pyspark_equivalent.py`).
