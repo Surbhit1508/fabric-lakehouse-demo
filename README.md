@@ -8,7 +8,7 @@ gates, incremental idempotent loads, KPI SQL/KQL, and a sample dashboard.
 > **Honest framing:** this runs locally as a faithful simulation of Microsoft
 > Fabric concepts (OneLake, Lakehouse, Dataflows Gen2, Data Factory
 > pipelines, Eventhouse KQL, Direct Lake). It is **not** production Fabric
-> experience. `fabric/DEPLOY_TO_FABRIC.md` is the step-by-step path to deploy
+> experience. `DEPLOY_TO_FABRIC.md` is the step-by-step path to deploy
 > the same design onto a real Fabric trial.
 
 ## Verified results (local run)
@@ -47,35 +47,36 @@ flowchart LR
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-make demo          # generate -> bronze -> silver -> gold -> gates -> KPIs -> dashboard
-make incremental   # append next day, idempotent on sale_id
-make test          # 6 tests
+python3 demo.py    # generate -> bronze -> silver -> gold -> gates -> KPIs -> dashboard
+python3 demo.py --incremental  # append next day, idempotent on sale_id
+python3 -m pytest tests -q  # 6 tests
 open outputs/dashboard.html
 ```
 
 ## What's inside
 
-- `src/fabric_lakehouse/datagen.py` — seeded synthetic generator with
+- `fabric_lakehouse/datagen.py` — seeded synthetic generator with
   deliberately dirty rows (dupes, null FKs, negative units) for the gates.
-- `src/fabric_lakehouse/contracts.py` — executable data contracts.
-- `src/fabric_lakehouse/pipeline.py` — medallion pipeline, SCD2 builder,
+- `fabric_lakehouse/contracts.py` — executable data contracts.
+- `fabric_lakehouse/pipeline.py` — medallion pipeline, SCD2 builder,
   point-in-time fact join, partitioned Parquet + `_delta_log` manifests,
   watermark state, metrics/observability output.
-- `src/fabric_lakehouse/quality.py` — 9 DQ gates; critical failure stops Gold.
-- `sql/kpi_queries.sql` · `kql/kpi_queries.kql` — KPI queries for Fabric
+- `fabric_lakehouse/quality.py` — 9 DQ gates; critical failure stops Gold.
+- `kpi_queries.sql` · `kpi_queries.kql` — KPI queries for Fabric
   Warehouse and Eventhouse.
-- `notebooks/pyspark_equivalent.py` — Spark version for a Fabric Notebook.
-- `fabric/` — Dataflow Gen2 Power Query M, Data Factory pipeline JSON,
-  OneLake layout, and the full Fabric-trial deployment guide.
-- `docs/` — architecture decisions, data contracts, cost/performance notes.
-- `.github/workflows/ci.yml` — tests + demo + incremental on every push.
+- `pyspark_equivalent.py` — Spark version for a Fabric Notebook.
+- `dataflow_gen2.json` · `pipeline.json` · `ONELAKE_LAYOUT.md` ·
+  `DEPLOY_TO_FABRIC.md` — Dataflow Gen2, Data Factory pipeline, OneLake
+  layout, and the full Fabric-trial deployment guide.
+- `architecture.md` · `data_contracts.md` · `cost_performance.md` —
+  architecture decisions, data contracts, cost/performance notes.
 
 ## Design highlights
 
 Medallion replayability, SCD2 point-in-time correctness, idempotent
 incremental loads, contract-first producers, fail-loud quality gates,
 partition pruning by `sale_date`, and metrics on every run. See
-`docs/architecture.md`.
+`architecture.md`.
 
 ## Resume bullet (use only after you run and review it)
 
